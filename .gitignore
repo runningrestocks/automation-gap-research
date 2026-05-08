@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Virtualenv
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Generated outputs and large intermediates - exclude data/ broadly,
+# then re-include the canonical run that backs the README.
+data/*
+!data/simulation_results.csv
+
+# Charts re-generate from analyze.py; keep them local.
+data/charts/
+
+# Jupyter / coverage / pytest noise
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
