@@ -2,7 +2,7 @@
 
 This document walks through every noise parameter in `config.py`, where the number came from, and how the headline result would change if it were materially different. The goal is to make the assumptions auditable so disagreements are with specific numbers rather than the framing.
 
-The headline result is: condition B (structured + manual) beats condition D (chaos + AI) on accuracy (91.5% vs 10.5%), cost ($3.10 vs $31.72), and cascade rate (5.5% vs 82.5%) at n=200, gemma3:4b, seed=42.
+The headline result is: condition B (structured + manual) beats condition D (chaos + AI) on accuracy (91.5% vs 11.0%), cost ($3.10 vs $31.59), and cascade rate (5.5% vs 82.0%) at n=200, gemma3:4b, seed=42.
 
 ## Conditions, briefly
 
@@ -37,7 +37,7 @@ What it means: in condition B, with probability 0.04 the dispatcher transcribes 
 
 Anchor: BLS occupational data and clerical-error literature put transcription error rates for office and administrative support roles in the 1-5% band. 4% is the middle of that range and matches what I'd expect from a competent dispatcher with structured input - low but nonzero.
 
-Sensitivity: this is the parameter most likely to be argued. Drop it to 0.02 and B's accuracy lifts a few points. Push it to 0.10 and B drops to roughly 80%, which is still meaningfully above D (10.5%) but no longer above C (~99-100%). The B > D finding holds across the entire 0.01-0.15 range. The B > C ordering flips only if you assume both that B's error rate is low (< 0.02) and that C has even one miss in a small sample. Practically, "C beats B on accuracy when both are operating well" is the right read.
+Sensitivity: this is the parameter most likely to be argued. Drop it to 0.02 and B's accuracy lifts a few points. Push it to 0.10 and B drops to roughly 80%, which is still meaningfully above D (11.0%) but no longer above C (~99-100%). The B > D finding holds across the entire 0.01-0.15 range. The B > C ordering flips only if you assume both that B's error rate is low (< 0.02) and that C has even one miss in a small sample. Practically, "C beats B on accuracy when both are operating well" is the right read.
 
 ### `STRUCTURED_ASSIGNMENT_DEVIATION = 0.08`
 
@@ -51,7 +51,7 @@ Sensitivity: this matters very little for the headline result because eligibilit
 
 `DISPATCHER_HOURLY_RATE = 22.00` is BLS May 2024 OES median for Dispatchers (SOC 43-5032).
 
-`MANUAL_PROCESSING_TIME_MINUTES = (3, 5)` and `AI_PROCESSING_TIME_SECONDS = (2, 8)` are illustrative. Manual processing time matters for base cost; AI processing time is replaced by actual Ollama inference time at runtime, so the configured AI time is unused in practice and could be removed.
+`MANUAL_PROCESSING_TIME_MINUTES = (3, 5)` is uniform-sampled per order to compute the dispatcher's base cost on each manual order. AI conditions use the actual Ollama inference time, so there's no configurable equivalent for AI processing time.
 
 Penalty values:
 - `REDELIVERY_COST = 35.00` - midpoint of $25-50 industry estimates for a redelivery attempt.

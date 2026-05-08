@@ -15,9 +15,11 @@ venv/
 env/
 ENV/
 
-# IDE
+# IDE / tooling
 .vscode/
 .idea/
+.claude/
+.cursor/
 *.swp
 .DS_Store
 Thumbs.db

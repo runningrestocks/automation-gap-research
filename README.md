@@ -9,7 +9,7 @@ Most of the AI ROI debate skips a step. Two companies running the same model on 
 | A | Chaos | Human | 61.5% | $17.99 | 25.5% |
 | B | Structured | Human | 91.5% | $3.10 | 5.5% |
 | C | Structured | AI | 100.0% | $0.02 | 0.0% |
-| D | Chaos | AI | 10.5% | $31.72 | 82.5% |
+| D | Chaos | AI | 11.0% | $31.59 | 82.0% |
 
 A few things to notice:
 

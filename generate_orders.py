@@ -125,21 +125,3 @@ def generate_orders(n=None):
         ))
     print(f"Generated {len(orders)} orders.")
     return orders
-
-
-def prepare_structured(orders):
-    for o in orders:
-        o.structured_package_type = o.package_type
-        o.structured_priority = o.priority
-        o.structured_time_window = o.time_window
-        o.customer_note = _generate_clean_note(o.package_type)
-    return orders
-
-
-def prepare_chaotic(orders):
-    for o in orders:
-        o.structured_package_type = None
-        o.structured_priority = None
-        o.structured_time_window = None
-        o.customer_note = _generate_messy_note()
-    return orders

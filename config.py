@@ -4,7 +4,6 @@ AREA_CENTER_LAT = 33.75
 AREA_CENTER_LNG = -118.05
 AREA_RADIUS_MILES = 12
 
-NUM_DRIVERS = 15
 VEHICLE_TYPES = {
     "van":          {"can_carry": ["standard", "fragile", "perishable"], "capacity": 30},
     "truck":        {"can_carry": ["standard", "fragile", "oversized"],  "capacity": 20},
@@ -42,7 +41,6 @@ STRUCTURED_ASSIGNMENT_DEVIATION = 0.08
 # BLS May 2024 OES, Dispatchers (SOC 43-5032), median wage $22.07/hr.
 DISPATCHER_HOURLY_RATE = 22.00
 MANUAL_PROCESSING_TIME_MINUTES = (3, 5)
-AI_PROCESSING_TIME_SECONDS = (2, 8)
 REDELIVERY_COST = 35.00
 SPOILAGE_COST = 200.00
 WRONG_VEHICLE_PENALTY = 50.00
@@ -56,4 +54,3 @@ MODELS = ["gemma3:4b"]
 DEFAULT_MODEL = MODELS[0]
 
 RANDOM_SEED = 42
-SIGNIFICANCE_LEVEL = 0.05

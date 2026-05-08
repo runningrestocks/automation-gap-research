@@ -51,14 +51,6 @@ def color_cost(v):
     return "red"
 
 
-def stage_text(status):
-    if status == "ok": return Text("OK", style="bold green")
-    if status == "error": return Text("ERR", style="bold red")
-    if status == "cascade": return Text("CASC", style="bold red on red")
-    if status == "warn": return Text("WARN", style="bold yellow")
-    return Text("--", style="dim")
-
-
 def build_pipeline_text(stages):
     # Compact 4-letter pipeline marker: I(ntake) C(lassify) A(ssign) R(oute).
     letters = ["I", "C", "A", "R"]
